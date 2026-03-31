@@ -1,0 +1,32 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆形 -->
+  <circle cx="64" cy="64" r="60" fill="url(#gradient)" />
+  
+  <!-- 火箭主体 -->
+  <path d="M64 20C64 20 45 45 45 70C45 85 53 95 64 95C75 95 83 85 83 70C83 45 64 20 64 20Z" fill="white" fill-opacity="0.95"/>
+  
+  <!-- 火箭窗户 -->
+  <circle cx="64" cy="60" r="10" fill="#4285f4"/>
+  <circle cx="64" cy="60" r="6" fill="white" fill-opacity="0.8"/>
+  
+  <!-- 火箭翅膀左 -->
+  <path d="M45 70L30 85L45 85L45 70Z" fill="white" fill-opacity="0.9"/>
+  
+  <!-- 火箭翅膀右 -->
+  <path d="M83 70L98 85L83 85L83 70Z" fill="white" fill-opacity="0.9"/>
+  
+  <!-- 火焰 -->
+  <path d="M54 95C54 95 58 105 64 110C70 105 74 95 74 95C70 100 66 102 64 102C62 102 58 100 54 95Z" fill="#fbbc04"/>
+  <path d="M58 95C58 95 61 100 64 103C67 100 70 95 70 95C67 98 65.5 99 64 99C62.5 99 61 98 58 95Z" fill="#ea4335"/>
+  
+  <!-- 代码符号 -->
+  <path d="M42 55L35 64L42 73" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 55L93 64L86 73" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4285f4"/>
+      <stop offset="1" stop-color="#34a853"/>
+    </linearGradient>
+  </defs>
+</svg>
