@@ -92,8 +92,7 @@ jobs:
           echo "📌 Commit Message: chore: bump version to ${{ steps.version.outputs.VERSION }}"
           git add package.json
           git commit -m "chore: bump version to ${{ steps.version.outputs.VERSION }}"
-          git tag -a v${{ steps.version.outputs.VERSION }} -m "Release ${{ steps.version.outputs.VERSION }}"
-          echo "✅ Git 提交和 Tag 创建完成"
+          echo "✅ Git 提交完成"
           echo "=========================================="
 
       - name: Push changes and tags
