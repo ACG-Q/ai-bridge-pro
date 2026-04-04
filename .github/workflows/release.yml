@@ -51,62 +51,39 @@ jobs:
           echo "=========================================="
           echo "🚀 版本提取信息"
           echo "=========================================="
-          echo "📌 Git Ref: $GITHUB_REF"
           echo "📌 提取的版本号: $VERSION"
           echo "=========================================="
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
 
-      - name: Update package.json version
+      - name: Update package.json, Commit and re-Tag
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           echo "=========================================="
-          echo "📦 更新 package.json"
+          echo "📦 更新版本并重新绑定 Tag"
           echo "=========================================="
-          echo "🔄 设置版本为: ${{ steps.version.outputs.VERSION }}"
-          pnpm pkg set version=${{ steps.version.outputs.VERSION }}
-          echo "✅ package.json 更新完成"
-          echo "📄 当前 package.json 内容:"
-          cat package.json | grep '"version"'
-          echo "=========================================="
-
-      - name: Setup git config
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          echo "=========================================="
-          echo "⚙️ Git 配置"
-          echo "=========================================="
+          
+          # 配置 Git 机器人信息
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          echo "✅ Git 用户已配置"
-          echo "=========================================="
-
-      - name: Commit version update
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          echo "=========================================="
-          echo "📝 Git 提交信息"
-          echo "=========================================="
-          echo "📋 变更的文件:"
-          git diff --name-only
-          echo "------------------------------------------"
-          echo "📌 Commit Message: chore: bump version to ${{ steps.version.outputs.VERSION }}"
+          
+          # 1. 强制从远程检出 master 分支 (解决 Tag 触发时的 detached HEAD 问题)
+          git checkout -B master origin/master
+          
+          # 2. 更新 package.json
+          pnpm pkg set version=${{ steps.version.outputs.VERSION }}
           git add package.json
+          
+          # 3. 提交变更
           git commit -m "chore: bump version to ${{ steps.version.outputs.VERSION }}"
-          echo "✅ Git 提交完成"
-          echo "=========================================="
-
-      - name: Push changes and tags
-        if: startsWith(github.ref, 'refs/tags/')
-        run: |
-          echo "=========================================="
-          echo "🚀 推送变更到远程"
-          echo "=========================================="
-          echo "📤 推送 Tag: v${{ steps.version.outputs.VERSION }}"
-          git push origin v${{ steps.version.outputs.VERSION }}
-          echo "📤 推送 Master: master"
-          git checkout master
+          
+          # 4. 强制将当前 Tag 移动到这个包含了版本号更新的新 Commit 上
+          git tag -f v${{ steps.version.outputs.VERSION }}
+          
+          # 5. 推送 master 分支和强制更新的 Tag 到远程
           git push origin master
-          echo "✅ 推送完成"
+          git push origin v${{ steps.version.outputs.VERSION }} --force
+          
+          echo "✅ 版本更新、Commit 及 Tag 修正已推送到远程"
           echo "=========================================="
 
       - name: Build Chrome extension
@@ -117,9 +94,6 @@ jobs:
           echo "=========================================="
           pnpm run build
           echo "✅ Chrome 构建完成"
-          echo "📂 输出目录: .output/chrome-mv3/"
-          ls -la .output/chrome-mv3/ 2>/dev/null || echo "构建产物检查"
-          echo "=========================================="
 
       - name: Build Firefox extension
         if: github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'all' || github.event.inputs.target == 'firefox') || github.event_name != 'workflow_dispatch'
@@ -129,9 +103,6 @@ jobs:
           echo "=========================================="
           pnpm run build:firefox
           echo "✅ Firefox 构建完成"
-          echo "📂 输出目录: .output/firefox-mv2/"
-          ls -la .output/firefox-mv2/ 2>/dev/null || echo "构建产物检查"
-          echo "=========================================="
 
       - name: Zip Chrome extension
         if: github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'all' || github.event.inputs.target == 'chrome') || github.event_name != 'workflow_dispatch'
@@ -141,9 +112,6 @@ jobs:
           echo "=========================================="
           pnpm run zip
           echo "✅ Chrome ZIP 打包完成"
-          echo "📦 打包文件:"
-          ls -lh .output/*.zip 2>/dev/null || echo "检查打包文件"
-          echo "=========================================="
 
       - name: Zip Firefox extension
         if: github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'all' || github.event.inputs.target == 'firefox') || github.event_name != 'workflow_dispatch'
@@ -153,19 +121,19 @@ jobs:
           echo "=========================================="
           pnpm run zip:firefox
           echo "✅ Firefox ZIP 打包完成"
-          echo "📦 打包文件:"
-          ls -lh .output/*.zip 2>/dev/null || echo "检查打包文件"
-          echo "=========================================="
 
       - name: Create GitHub Release
         if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "=========================================="
           echo "🎉 创建 GitHub Release"
           echo "=========================================="
-          echo "📌 Release 版本: ${{ github.ref }}"
-          echo "📦 附件文件:"
-          ls -lh .output/*.zip 2>/dev/null || echo "无 ZIP 文件"
+          # 使用预装的 GitHub CLI (gh) 真正创建 Release 并上传所有打包好的 zip 文件
+          gh release create "v${{ steps.version.outputs.VERSION }}" .output/*.zip \
+            --title "Release v${{ steps.version.outputs.VERSION }}" \
+            --generate-notes \
+            --latest
+          echo "✅ GitHub Release 已成功创建并上传产物！"
           echo "=========================================="
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
