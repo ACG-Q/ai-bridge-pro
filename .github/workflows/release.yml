@@ -104,6 +104,7 @@ jobs:
           echo "📤 推送 Tag: v${{ steps.version.outputs.VERSION }}"
           git push origin v${{ steps.version.outputs.VERSION }}
           echo "📤 推送 Master: master"
+          git checkout master
           git push origin master
           echo "✅ 推送完成"
           echo "=========================================="
