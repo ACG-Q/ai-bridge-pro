@@ -1,0 +1,33 @@
+// 遮罩层组件样式
+.acb-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-mask-bg, var(--color-overlay));
+  backdrop-filter: var(--blur-xs);
+  -webkit-backdrop-filter: var(--blur-xs);
+  z-index: 2147483646;
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // 深色主题
+  .theme-dark & {
+    background: var(--color-overlay-dark);
+  }
+
+  // 浅色主题
+  .theme-light & {
+    background: var(--color-overlay);
+  }
+}

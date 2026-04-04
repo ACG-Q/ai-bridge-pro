@@ -1,0 +1,93 @@
+.acb-capsule-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  max-height: var(--spacing-xxl);
+  overflow-y: auto;
+  padding: var(--spacing-xxs) 0;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: var(--spacing-sm);
+    height: var(--spacing-sm);
+  }
+  &::-webkit-scrollbar-track {
+    background: var(--color-border-faint);
+    border-radius: var(--radius-md);
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-md);
+    &:hover { background: var(--color-text-secondary); }
+  }
+}
+
+.acb-file-card {
+  background: var(--color-bg-secondary-95);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  min-width: var(--spacing-xxl);
+  max-width: var(--spacing-xxxl);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  cursor: default;
+
+  &:hover {
+    border-color: var(--color-accent);
+    background: var(--color-bg-tertiary-9);
+    transform: translateY(-1px);
+  }
+
+  &__left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-right: var(--spacing-5xl);
+  }
+
+  &__name {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  &__size {
+    font-size: var(--font-size-xxs);
+    color: var(--color-success);
+    margin-top: var(--spacing-xs);
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  &__remove {
+    position: absolute;
+    top: 50%;
+    right: var(--spacing-lg);
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-2xl);
+    line-height: 1;
+    width: var(--spacing-6xl);
+    height: var(--spacing-6xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-2xl);
+    transition: all 0.2s;
+
+    &:hover {
+      color: var(--color-danger);
+      background: var(--color-danger-bg);
+    }
+  }
+}

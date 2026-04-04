@@ -1,0 +1,41 @@
+// 文件类型图标颜色和通用样式
+.acb-file-icon {
+  width: var(--spacing-10xl);
+  height: var(--spacing-10xl);
+  background: linear-gradient(135deg, var(--color-border), var(--color-border-faint));
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-3xl);
+  flex-shrink: 0;
+  transition: all 0.2s;
+
+  // 文件类型特定颜色
+  &[data-type="js"] { color: var(--color-js); }
+  &[data-type="ts"] { color: var(--color-ts); }
+  &[data-type="css"] { color: var(--color-css); }
+  &[data-type="scss"] { color: var(--color-scss); }
+  &[data-type="html"] { color: var(--color-html); }
+  &[data-type="htm"] { color: var(--color-html); }
+  &[data-type="json"] { color: var(--color-json); }
+  &[data-type="xml"] { color: var(--color-json); }
+  &[data-type="md"] { color: var(--color-md); }
+  &[data-type="markdown"] { color: var(--color-md); }
+  &[data-type="py"] { color: var(--color-py); }
+  &[data-type="java"] { color: var(--color-java); }
+  &[data-type="go"] { color: var(--color-go); }
+  &[data-type="rs"] { color: var(--color-rust); }
+  &[data-type="vue"] { color: var(--color-vue); }
+  &[data-type="jsx"] { color: var(--color-css); }
+  &[data-type="tsx"] { color: var(--color-ts); }
+  &[data-type="php"] { color: var(--color-php); }
+  &[data-type="rb"] { color: var(--color-ruby); }
+  &[data-type="c"] { color: var(--color-c); }
+  &[data-type="cpp"] { color: var(--color-cpp); }
+  &[data-type="h"] { color: var(--color-c); }
+  &[data-type="sh"] { color: var(--color-sh); }
+  &[data-type="yml"] { color: var(--color-json); }
+  &[data-type="yaml"] { color: var(--color-json); }
+  &[data-type="sql"] { color: var(--color-sql); }
+}

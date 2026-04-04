@@ -1,0 +1,598 @@
+/* ============================================
+   SCSS Variables - AI Code Bridge
+   ============================================ */
+
+// 文件类型图标色
+$color-js: #f7df1e;
+$color-ts: #3178c6;
+$color-css: #61dafb;
+$color-scss: #c6538c;
+$color-html: #e34c26;
+$color-json: #f4b400;
+$color-md: #00aaff;
+$color-py: #3776ab;
+$color-java: #f89820;
+$color-go: #00add8;
+$color-rust: #dea584;
+$color-vue: #42b883;
+$color-php: #777bb4;
+$color-ruby: #cc342d;
+$color-c: #555555;
+$color-cpp: #00599c;
+$color-sh: #4eaa25;
+$color-sql: #f29111;
+
+// 语义颜色 - 基础值
+$color-accent: #0a84ff;
+$color-accent-dark: #0066cc;
+$color-accent-hover: #409cff;
+$color-danger: #ff3b30;
+$color-success: #34c759;
+$color-warning: #ff9f0a;
+$color-white: #ffffff;
+
+// ---------- 间距 ----------
+$spacing-xxs: 2px;
+$spacing-xs: 3px;
+$spacing-sm: 4px;
+$spacing-md: 6px;
+$spacing-lg: 8px;
+$spacing-xl: 10px;
+$spacing-2xl: 12px;
+$spacing-3xl: 14px;
+$spacing-4xl: 16px;
+$spacing-5xl: 20px;
+$spacing-6xl: 24px;
+$spacing-7xl: 28px;
+$spacing-8xl: 32px;
+$spacing-9xl: 36px;
+$spacing-10xl: 40px;
+$spacing-11xl: 48px;
+$spacing-12xl: 60px;
+$spacing-13xl: 70px;
+$spacing-14xl: 80px;
+$spacing-xxl: 140px;
+$spacing-xxxl: 180px;
+$spacing-xxxxl: 240px;
+
+// ---------- 圆角 ----------
+$radius-xxs: 1px;
+$radius-xs: 2px;
+$radius-sm: 3px;
+$radius-md: 4px;
+$radius-lg: 8px;
+$radius-xl: 10px;
+$radius-2xl: 12px;
+$radius-3xl: 14px;
+$radius-4xl: 16px;
+$radius-5xl: 18px;
+$radius-6xl: 20px;
+$radius-7xl: 24px;
+$radius-8xl: 34px;
+$radius-9xl: 40px;
+$radius-full: 50%;
+$radius-top: 24px 24px 0 0;
+$radius-bottom: 0 0 24px 24px;
+
+// ---------- 阴影 ----------
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+$shadow-md: 0 2px 8px rgba(0, 0, 0, 0.2);
+$shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.3);
+$shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.4);
+$shadow-2xl: 0 30px 70px rgba(0, 0, 0, 0.5);
+$shadow-border-light: 0 0 0 1px rgba(255, 255, 255, 0.05);
+$shadow-accent: 0 0 0 1px rgba(10, 132, 255, 0.3);
+$shadow-focus: 0 0 0 2px rgba(10, 132, 255, 0.2);
+$shadow-diagnostic: 0 0 0 3px #0a84ff !important;
+$shadow-pulse: 0 0 0 8px rgba(10, 132, 255, 0);
+$shadow-accent-sm: 0 2px 8px rgba(10, 132, 255, 0.3);
+$shadow-accent-md: 0 4px 12px rgba(10, 132, 255, 0.3);
+$shadow-modal: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+// ---------- 字体 ----------
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+$font-size-xxs: 9px;
+$font-size-xs: 10px;
+$font-size-sm: 11px;
+$font-size-base: 12px;
+$font-size-md: 13px;
+$font-size-lg: 14px;
+$font-size-xl: 16px;
+$font-size-2xl: 18px;
+$font-size-3xl: 20px;
+$font-size-4xl: 24px;
+$font-size-5xl: 28px;
+$font-size-6xl: 32px;
+$font-size-7xl: 48px;
+$letter-spacing-tight: -0.2px;
+
+// ---------- 其他 ----------
+$border-width: 1px;
+$border-width-thick: 3px;
+$blur-xs: blur(4px);
+$blur-small: blur(16px);
+$blur-medium: blur(20px);
+$blur-large: blur(24px);
+$opacity-glass: 0.96;
+$opacity-glass-heavy: 0.98;
+$opacity-glass-light: 0.95;
+
+// ---------- 响应式尺寸 ----------
+$viewport-width-90: 90vw;
+$viewport-width-95: 95vw;
+$viewport-width-98: 98vw;
+$viewport-width-full: 100vw;
+$viewport-height-85: 85vh;
+$viewport-height-90: 90vh;
+$viewport-height-full: 100vh;
+
+// ===== 双主题专用变量（深色主题默认值） =====
+$color-stat-bg: rgba(0, 0, 0, 0.6);
+$color-input-focus-bg: var(--color-bg-tertiary);
+$color-secondary-btn-bg: var(--color-border);
+$color-secondary-btn-hover-bg: var(--color-accent-light);
+$color-toast-bg: var(--color-overlay-dark);
+$color-mask-bg: var(--color-overlay);
+
+// ===== 渐变文字起点（深色主题默认使用白色） =====
+$color-grad-start: var(--color-white);
+
+// ===== 定义变量 mixin，避免重复 =====
+@mixin define-css-vars {
+  --color-js: #{$color-js};
+  --color-ts: #{$color-ts};
+  --color-css: #{$color-css};
+  --color-scss: #{$color-scss};
+  --color-html: #{$color-html};
+  --color-json: #{$color-json};
+  --color-md: #{$color-md};
+  --color-py: #{$color-py};
+  --color-java: #{$color-java};
+  --color-go: #{$color-go};
+  --color-rust: #{$color-rust};
+  --color-vue: #{$color-vue};
+  --color-php: #{$color-php};
+  --color-ruby: #{$color-ruby};
+  --color-c: #{$color-c};
+  --color-cpp: #{$color-cpp};
+  --color-sh: #{$color-sh};
+  --color-sql: #{$color-sql};
+
+  --color-accent: #{$color-accent};
+  --color-accent-dark: #{$color-accent-dark};
+  --color-accent-hover: #{$color-accent-hover};
+  --color-danger: #{$color-danger};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-white: #{$color-white};
+
+  --spacing-xxs: #{$spacing-xxs};
+  --spacing-xs: #{$spacing-xs};
+  --spacing-sm: #{$spacing-sm};
+  --spacing-md: #{$spacing-md};
+  --spacing-lg: #{$spacing-lg};
+  --spacing-xl: #{$spacing-xl};
+  --spacing-2xl: #{$spacing-2xl};
+  --spacing-3xl: #{$spacing-3xl};
+  --spacing-4xl: #{$spacing-4xl};
+  --spacing-5xl: #{$spacing-5xl};
+  --spacing-6xl: #{$spacing-6xl};
+  --spacing-7xl: #{$spacing-7xl};
+  --spacing-8xl: #{$spacing-8xl};
+  --spacing-9xl: #{$spacing-9xl};
+  --spacing-10xl: #{$spacing-10xl};
+  --spacing-11xl: #{$spacing-11xl};
+  --spacing-12xl: #{$spacing-12xl};
+  --spacing-13xl: #{$spacing-13xl};
+  --spacing-14xl: #{$spacing-14xl};
+  --spacing-xxl: #{$spacing-xxl};
+  --spacing-xxxl: #{$spacing-xxxl};
+  --spacing-xxxxl: #{$spacing-xxxxl};
+
+  --radius-xxs: #{$radius-xxs};
+  --radius-xs: #{$radius-xs};
+  --radius-sm: #{$radius-sm};
+  --radius-md: #{$radius-md};
+  --radius-lg: #{$radius-lg};
+  --radius-xl: #{$radius-xl};
+  --radius-2xl: #{$radius-2xl};
+  --radius-3xl: #{$radius-3xl};
+  --radius-4xl: #{$radius-4xl};
+  --radius-5xl: #{$radius-5xl};
+  --radius-6xl: #{$radius-6xl};
+  --radius-7xl: #{$radius-7xl};
+  --radius-8xl: #{$radius-8xl};
+  --radius-9xl: #{$radius-9xl};
+  --radius-full: #{$radius-full};
+  --radius-top: #{$radius-top};
+  --radius-bottom: #{$radius-bottom};
+
+  --shadow-sm: #{$shadow-sm};
+  --shadow-md: #{$shadow-md};
+  --shadow-lg: #{$shadow-lg};
+  --shadow-xl: #{$shadow-xl};
+  --shadow-2xl: #{$shadow-2xl};
+  --shadow-border-light: #{$shadow-border-light};
+  --shadow-accent: #{$shadow-accent};
+  --shadow-focus: #{$shadow-focus};
+  --shadow-diagnostic: #{$shadow-diagnostic};
+  --shadow-pulse: #{$shadow-pulse};
+  --shadow-accent-sm: #{$shadow-accent-sm};
+  --shadow-accent-md: #{$shadow-accent-md};
+  --shadow-modal: #{$shadow-modal};
+
+  --font-family: #{$font-family};
+  --font-size-xxs: #{$font-size-xxs};
+  --font-size-xs: #{$font-size-xs};
+  --font-size-sm: #{$font-size-sm};
+  --font-size-base: #{$font-size-base};
+  --font-size-md: #{$font-size-md};
+  --font-size-lg: #{$font-size-lg};
+  --font-size-xl: #{$font-size-xl};
+  --font-size-2xl: #{$font-size-2xl};
+  --font-size-3xl: #{$font-size-3xl};
+  --font-size-4xl: #{$font-size-4xl};
+  --font-size-5xl: #{$font-size-5xl};
+  --font-size-6xl: #{$font-size-6xl};
+  --font-size-7xl: #{$font-size-7xl};
+  --letter-spacing-tight: #{$letter-spacing-tight};
+
+  --border-width: #{$border-width};
+  --border-width-thick: #{$border-width-thick};
+  --blur-xs: #{$blur-xs};
+  --blur-small: #{$blur-small};
+  --blur-medium: #{$blur-medium};
+  --blur-large: #{$blur-large};
+  --opacity-glass: #{$opacity-glass};
+  --opacity-glass-heavy: #{$opacity-glass-heavy};
+  --opacity-glass-light: #{$opacity-glass-light};
+
+  --viewport-width-90: #{$viewport-width-90};
+  --viewport-width-95: #{$viewport-width-95};
+  --viewport-width-98: #{$viewport-width-98};
+  --viewport-width-full: #{$viewport-width-full};
+  --viewport-height-85: #{$viewport-height-85};
+  --viewport-height-90: #{$viewport-height-90};
+  --viewport-height-full: #{$viewport-height-full};
+
+  --color-stat-bg: #{$color-stat-bg};
+  --color-input-focus-bg: #{$color-input-focus-bg};
+  --color-secondary-btn-bg: #{$color-secondary-btn-bg};
+  --color-secondary-btn-hover-bg: #{$color-secondary-btn-hover-bg};
+  --color-toast-bg: #{$color-toast-bg};
+  --color-mask-bg: #{$color-mask-bg};
+
+  --color-grad-start: #{$color-grad-start};
+}
+
+// 全局 :root 变量
+:root {
+  @include define-css-vars;
+}
+
+// 浅色主题（跟随系统）
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f2f2f2;
+    --color-bg-tertiary: #e5e5e5;
+    --color-bg-primary-96: rgba(255, 255, 255, 0.96);
+    --color-bg-primary-98: rgba(255, 255, 255, 0.98);
+    --color-bg-secondary-95: #e0e0e0;
+    --color-bg-tertiary-9: rgba(229, 229, 229, 0.9);
+
+    --color-text-primary: #1c1c1e;
+    --color-text-primary-alt: #2c2c2e;
+    --color-text-secondary: #6c6c70;
+    --color-text-tertiary: #8e8e93;
+    --color-text-placeholder: #aeaeb2;
+
+    --color-border-light: rgba(0, 0, 0, 0.12);
+    --color-border: rgba(0, 0, 0, 0.1);
+    --color-border-subtle: rgba(0, 0, 0, 0.08);
+    --color-border-faint: rgba(0, 0, 0, 0.05);
+    --color-accent-border: rgba(10, 132, 255, 0.3);
+    --color-accent-light: rgba(10, 132, 255, 0.1);
+    --color-accent-bg: rgba(10, 132, 255, 0.08);
+    --color-accent-bg-light: rgba(10, 132, 255, 0.05);
+
+    --color-overlay-dark: rgba(0, 0, 0, 0.8);
+    --color-overlay: rgba(0, 0, 0, 0.4);
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --color-shadow-heavy: rgba(0, 0, 0, 0.2);
+    --color-shadow-light: rgba(0, 0, 0, 0.05);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --shadow-2xl: 0 30px 70px rgba(0, 0, 0, 0.2);
+    --shadow-border-light: 0 0 0 1px rgba(0, 0, 0, 0.05);
+    --shadow-accent: 0 0 0 1px rgba(10, 132, 255, 0.2);
+    --shadow-focus: 0 0 0 2px rgba(10, 132, 255, 0.15);
+
+    --color-stat-bg: #e9e9ef;
+    --color-input-focus-bg: var(--color-bg-tertiary);
+    --color-secondary-btn-bg: #f2f2f7;
+    --color-secondary-btn-hover-bg: #e5e5ea;
+    --color-toast-bg: rgba(0, 0, 0, 0.85);
+    --color-mask-bg: rgba(0, 0, 0, 0.4);
+
+    --color-grad-start: var(--color-text-primary);
+  }
+}
+
+// 手动浅色主题
+.theme-light {
+  --color-bg-hide-btn: rgba(0, 0, 0, 0.05);
+  --color-bg-hide-btn-hover: rgba(255, 69, 58, 0.1);
+  --color-border-hide-btn-hover: rgba(255, 69, 58, 0.2);
+
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f2f2f2;
+  --color-bg-tertiary: #e5e5e5;
+  --color-bg-primary-96: rgba(255, 255, 255, 0.96);
+  --color-bg-primary-98: rgba(255, 255, 255, 0.98);
+  --color-bg-secondary-95: #e0e0e0;
+  --color-bg-tertiary-9: rgba(229, 229, 229, 0.9);
+
+  --color-text-primary: #1c1c1e;
+  --color-text-primary-alt: #2c2c2e;
+  --color-text-secondary: #6c6c70;
+  --color-text-tertiary: #8e8e93;
+  --color-text-placeholder: #aeaeb2;
+
+  --color-border-light: rgba(0, 0, 0, 0.12);
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-border-subtle: rgba(0, 0, 0, 0.08);
+  --color-border-faint: rgba(0, 0, 0, 0.05);
+  --color-accent-border: rgba(10, 132, 255, 0.3);
+  --color-accent-light: rgba(10, 132, 255, 0.1);
+  --color-accent-bg: rgba(10, 132, 255, 0.08);
+  --color-accent-bg-light: rgba(10, 132, 255, 0.05);
+
+  --color-overlay-dark: rgba(0, 0, 0, 0.8);
+  --color-overlay: rgba(0, 0, 0, 0.4);
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-heavy: rgba(0, 0, 0, 0.2);
+  --color-shadow-light: rgba(0, 0, 0, 0.05);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-2xl: 0 30px 70px rgba(0, 0, 0, 0.2);
+  --shadow-border-light: 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --shadow-accent: 0 0 0 1px rgba(10, 132, 255, 0.2);
+  --shadow-focus: 0 0 0 2px rgba(10, 132, 255, 0.15);
+
+  --color-stat-bg: #e9e9ef;
+  --color-input-focus-bg: var(--color-bg-tertiary);
+  --color-secondary-btn-bg: #f2f2f7;
+  --color-secondary-btn-hover-bg: #e5e5ea;
+  --color-toast-bg: rgba(0, 0, 0, 0.85);
+  --color-mask-bg: rgba(0, 0, 0, 0.4);
+
+  --color-grad-start: var(--color-text-primary);
+}
+
+// 手动深色主题
+.theme-dark {
+  --color-bg-hide-btn: rgba(255, 255, 255, 0.08);
+  --color-bg-hide-btn-hover: rgba(255, 69, 58, 0.2);
+  --color-border-hide-btn-hover: rgba(255, 69, 58, 0.3);
+
+  --color-bg-primary: #1c1c1e;
+  --color-bg-secondary: #2c2c2e;
+  --color-bg-tertiary: #3a3a3c;
+  --color-bg-primary-96: rgba(28, 28, 30, 0.96);
+  --color-bg-primary-98: rgba(28, 28, 30, 0.98);
+  --color-bg-secondary-95: rgba(44, 44, 46, 0.95);
+  --color-bg-tertiary-9: rgba(58, 58, 60, 0.9);
+
+  --color-text-primary: #ffffff;
+  --color-text-primary-alt: #e5e5ea;
+  --color-text-secondary: #8e8e93;
+  --color-text-tertiary: #6c6c70;
+  --color-text-placeholder: #aeaeb2;
+
+  --color-border-light: rgba(255, 255, 255, 0.12);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-faint: rgba(255, 255, 255, 0.05);
+  --color-accent-border: rgba(10, 132, 255, 0.3);
+  --color-accent-light: rgba(10, 132, 255, 0.2);
+  --color-accent-bg: rgba(10, 132, 255, 0.15);
+  --color-accent-bg-light: rgba(10, 132, 255, 0.1);
+
+  --color-overlay-dark: rgba(0, 0, 0, 0.9);
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-shadow-heavy: rgba(0, 0, 0, 0.3);
+  --color-shadow-light: rgba(0, 0, 0, 0.2);
+  --color-success-bg: rgba(48, 209, 88, 0.1);
+  --color-danger-bg: rgba(255, 69, 58, 0.1);
+  --color-warning-bg: rgba(255, 159, 10, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-2xl: 0 30px 70px rgba(0, 0, 0, 0.5);
+  --shadow-border-light: 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --shadow-accent: 0 0 0 1px rgba(10, 132, 255, 0.3);
+  --shadow-focus: 0 0 0 2px rgba(10, 132, 255, 0.2);
+
+  --color-stat-bg: rgba(0, 0, 0, 0.6);
+  --color-input-focus-bg: var(--color-bg-tertiary);
+  --color-secondary-btn-bg: var(--color-border);
+  --color-secondary-btn-hover-bg: var(--color-accent-light);
+  --color-toast-bg: var(--color-overlay-dark);
+  --color-mask-bg: var(--color-overlay);
+
+  --color-grad-start: var(--color-white);
+}
+
+// 确保语义颜色在暗色主题中依然鲜明
+.theme-dark {
+  --color-accent: #{$color-accent};
+  --color-accent-dark: #{$color-accent-dark};
+  --color-accent-hover: #{$color-accent-hover};
+  --color-danger: #{$color-danger};
+  --color-success: #{$color-success};
+  --color-warning: #{$color-warning};
+  --color-white: #{$color-white};
+}
+
+// ============================================
+// Shadow DOM 宿主变量（确保所有 CSS 变量在 Shadow DOM 内可用）
+// ============================================
+
+// 基础变量
+:host {
+  @include define-css-vars;
+
+  // 默认深色主题变量（与 .theme-dark 保持一致，但不需要类即可使用）
+  --color-bg-hide-btn: rgba(255, 255, 255, 0.08);
+  --color-bg-hide-btn-hover: rgba(255, 69, 58, 0.2);
+  --color-border-hide-btn-hover: rgba(255, 69, 58, 0.3);
+  --color-bg-primary: #1c1c1e;
+  --color-bg-secondary: #2c2c2e;
+  --color-bg-tertiary: #3a3a3c;
+  --color-bg-primary-96: rgba(28, 28, 30, 0.96);
+  --color-bg-primary-98: rgba(28, 28, 30, 0.98);
+  --color-bg-secondary-95: rgba(44, 44, 46, 0.95);
+  --color-bg-tertiary-9: rgba(58, 58, 60, 0.9);
+  --color-text-primary: #ffffff;
+  --color-text-primary-alt: #e5e5ea;
+  --color-text-secondary: #8e8e93;
+  --color-text-tertiary: #6c6c70;
+  --color-text-placeholder: #aeaeb2;
+  --color-border-light: rgba(255, 255, 255, 0.12);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-faint: rgba(255, 255, 255, 0.05);
+  --color-accent-border: rgba(10, 132, 255, 0.3);
+  --color-accent-light: rgba(10, 132, 255, 0.2);
+  --color-accent-bg: rgba(10, 132, 255, 0.15);
+  --color-accent-bg-light: rgba(10, 132, 255, 0.1);
+  --color-overlay-dark: rgba(0, 0, 0, 0.9);
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-shadow-heavy: rgba(0, 0, 0, 0.3);
+  --color-shadow-light: rgba(0, 0, 0, 0.2);
+  --color-success-bg: rgba(48, 209, 88, 0.1);
+  --color-danger-bg: rgba(255, 69, 58, 0.1);
+  --color-warning-bg: rgba(255, 159, 10, 0.1);
+  --color-grad-start: var(--color-white);
+}
+
+// 浅色主题（跟随系统）覆盖
+@media (prefers-color-scheme: light) {
+  :host {
+    --color-bg-hide-btn: rgba(0, 0, 0, 0.05);
+    --color-bg-hide-btn-hover: rgba(255, 69, 58, 0.1);
+    --color-border-hide-btn-hover: rgba(255, 69, 58, 0.2);
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f2f2f2;
+    --color-bg-tertiary: #e5e5e5;
+    --color-bg-primary-96: rgba(255, 255, 255, 0.96);
+    --color-bg-primary-98: rgba(255, 255, 255, 0.98);
+    --color-bg-secondary-95: #e0e0e0;
+    --color-bg-tertiary-9: rgba(229, 229, 229, 0.9);
+    --color-text-primary: #1c1c1e;
+    --color-text-primary-alt: #2c2c2e;
+    --color-text-secondary: #6c6c70;
+    --color-text-tertiary: #8e8e93;
+    --color-text-placeholder: #aeaeb2;
+    --color-border-light: rgba(0, 0, 0, 0.12);
+    --color-border: rgba(0, 0, 0, 0.1);
+    --color-border-subtle: rgba(0, 0, 0, 0.08);
+    --color-border-faint: rgba(0, 0, 0, 0.05);
+    --color-accent-border: rgba(10, 132, 255, 0.3);
+    --color-accent-light: rgba(10, 132, 255, 0.1);
+    --color-accent-bg: rgba(10, 132, 255, 0.08);
+    --color-accent-bg-light: rgba(10, 132, 255, 0.05);
+    --color-overlay-dark: rgba(0, 0, 0, 0.8);
+    --color-overlay: rgba(0, 0, 0, 0.4);
+    --color-shadow: rgba(0, 0, 0, 0.1);
+    --color-shadow-heavy: rgba(0, 0, 0, 0.2);
+    --color-shadow-light: rgba(0, 0, 0, 0.05);
+    --color-success-bg: rgba(48, 209, 88, 0.1);
+    --color-danger-bg: rgba(255, 69, 58, 0.1);
+    --color-warning-bg: rgba(255, 159, 10, 0.1);
+    --color-grad-start: var(--color-text-primary);
+  }
+}
+
+// 手动浅色主题（用于用户切换）
+:host.theme-light {
+  --color-bg-hide-btn: rgba(0, 0, 0, 0.05);
+  --color-bg-hide-btn-hover: rgba(255, 69, 58, 0.1);
+  --color-border-hide-btn-hover: rgba(255, 69, 58, 0.2);
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f2f2f2;
+  --color-bg-tertiary: #e5e5e5;
+  --color-bg-primary-96: rgba(255, 255, 255, 0.96);
+  --color-bg-primary-98: rgba(255, 255, 255, 0.98);
+  --color-bg-secondary-95: #e0e0e0;
+  --color-bg-tertiary-9: rgba(229, 229, 229, 0.9);
+  --color-text-primary: #1c1c1e;
+  --color-text-primary-alt: #2c2c2e;
+  --color-text-secondary: #6c6c70;
+  --color-text-tertiary: #8e8e93;
+  --color-text-placeholder: #aeaeb2;
+  --color-border-light: rgba(0, 0, 0, 0.12);
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-border-subtle: rgba(0, 0, 0, 0.08);
+  --color-border-faint: rgba(0, 0, 0, 0.05);
+  --color-accent-border: rgba(10, 132, 255, 0.3);
+  --color-accent-light: rgba(10, 132, 255, 0.1);
+  --color-accent-bg: rgba(10, 132, 255, 0.08);
+  --color-accent-bg-light: rgba(10, 132, 255, 0.05);
+  --color-overlay-dark: rgba(0, 0, 0, 0.8);
+  --color-overlay: rgba(0, 0, 0, 0.4);
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-heavy: rgba(0, 0, 0, 0.2);
+  --color-shadow-light: rgba(0, 0, 0, 0.05);
+  --color-success-bg: rgba(48, 209, 88, 0.1);
+  --color-danger-bg: rgba(255, 69, 58, 0.1);
+  --color-warning-bg: rgba(255, 159, 10, 0.1);
+  --color-grad-start: var(--color-text-primary);
+}
+
+// 手动深色主题
+:host.theme-dark {
+  --color-bg-hide-btn: rgba(255, 255, 255, 0.08);
+  --color-bg-hide-btn-hover: rgba(255, 69, 58, 0.2);
+  --color-border-hide-btn-hover: rgba(255, 69, 58, 0.3);
+  --color-bg-primary: #1c1c1e;
+  --color-bg-secondary: #2c2c2e;
+  --color-bg-tertiary: #3a3a3c;
+  --color-bg-primary-96: rgba(28, 28, 30, 0.96);
+  --color-bg-primary-98: rgba(28, 28, 30, 0.98);
+  --color-bg-secondary-95: rgba(44, 44, 46, 0.95);
+  --color-bg-tertiary-9: rgba(58, 58, 60, 0.9);
+  --color-text-primary: #ffffff;
+  --color-text-primary-alt: #e5e5ea;
+  --color-text-secondary: #8e8e93;
+  --color-text-tertiary: #6c6c70;
+  --color-text-placeholder: #aeaeb2;
+  --color-border-light: rgba(255, 255, 255, 0.12);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-faint: rgba(255, 255, 255, 0.05);
+  --color-accent-border: rgba(10, 132, 255, 0.3);
+  --color-accent-light: rgba(10, 132, 255, 0.2);
+  --color-accent-bg: rgba(10, 132, 255, 0.15);
+  --color-accent-bg-light: rgba(10, 132, 255, 0.1);
+  --color-overlay-dark: rgba(0, 0, 0, 0.9);
+  --color-overlay: rgba(0, 0, 0, 0.6);
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  --color-shadow-heavy: rgba(0, 0, 0, 0.3);
+  --color-shadow-light: rgba(0, 0, 0, 0.2);
+  --color-success-bg: rgba(48, 209, 88, 0.1);
+  --color-danger-bg: rgba(255, 69, 58, 0.1);
+  --color-warning-bg: rgba(255, 159, 10, 0.1);
+  --color-grad-start: var(--color-white);
+}

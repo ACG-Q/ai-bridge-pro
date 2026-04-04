@@ -1,0 +1,158 @@
+.acb-toolbar {
+  position: fixed !important;
+  z-index: 2147483647;
+  background: var(--color-bg-primary-96);
+  backdrop-filter: var(--blur-medium);
+  border: var(--border-width) solid var(--color-border-light);
+  border-radius: var(--radius-5xl);
+  padding: var(--spacing-xl) var(--spacing-2xl);
+  box-shadow: var(--shadow-xl), var(--shadow-border-light);
+  pointer-events: auto;
+  font-family: var(--font-family);
+  will-change: transform;
+  box-sizing: border-box;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  min-width: 280px;
+  max-width: calc(100vw - var(--spacing-8xl));
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+  color: var(--color-text-primary);
+  top: 0;
+
+  &.hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(var(--x, 0), calc(var(--y, 0) + var(--spacing-2xl)), 0) !important;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: var(--border-width) solid var(--color-border-subtle);
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: var(--border-width) solid var(--color-border-subtle);
+    padding-top: var(--spacing-xl);
+    margin-top: var(--spacing-xxs);
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+  }
+
+  &__btn {
+    &--primary {
+      background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+      color: var(--color-white);
+      border: none;
+      padding: var(--spacing-md) var(--spacing-3xl);
+      border-radius: var(--radius-6xl);
+      cursor: pointer;
+      font-size: var(--font-size-sm);
+      font-weight: 500;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+
+      &:hover:not(:disabled) {
+        transform: scale(1.02);
+        filter: brightness(1.05);
+        box-shadow: var(--shadow-accent-sm);
+      }
+      &:active:not(:disabled) { transform: scale(0.98); }
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        filter: none;
+      }
+    }
+
+    &--secondary {
+      background: var(--color-bg-tertiary-9);
+      color: var(--color-text-primary-alt);
+      border: var(--border-width) solid var(--color-border);
+      padding: var(--spacing-xs) var(--spacing-2xl);
+      border-radius: var(--radius-6xl);
+      cursor: pointer;
+      font-size: var(--font-size-sm);
+      transition: all 0.2s;
+
+      &:hover:not(:disabled) {
+        background: var(--color-accent);
+        color: var(--color-white);
+        border-color: var(--color-accent);
+      }
+      &:active:not(:disabled) { transform: scale(0.98); }
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+    }
+  }
+
+  &__hide-btn {
+    background: var(--color-bg-hide-btn);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-text-secondary);
+    width: var(--spacing-7xl);
+    height: var(--spacing-7xl);
+    border-radius: var(--radius-6xl);
+    cursor: pointer;
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: var(--spacing-lg);
+    transition: all 0.2s ease;
+    line-height: 1;
+
+    &:hover {
+      background: var(--color-bg-hide-btn-hover);
+      border-color: var(--color-border-hide-btn-hover);
+      color: var(--color-danger);
+      transform: scale(1.05);
+    }
+    &:active { transform: scale(0.95); }
+  }
+
+  &__stat {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    background: var(--color-stat-bg);
+    padding: var(--spacing-sm) var(--spacing-xl);
+    border-radius: var(--radius-6xl);
+    font-weight: 500;
+    border-left: var(--border-width-thick) solid var(--color-success);
+  }
+
+  &__toggle-view {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    cursor: pointer;
+    background: var(--color-accent-light);
+    padding: var(--spacing-sm) var(--spacing-2xl);
+    border-radius: var(--radius-6xl);
+    transition: all 0.2s;
+    &:hover {
+      background: var(--color-accent-bg);
+    }
+  }
+}

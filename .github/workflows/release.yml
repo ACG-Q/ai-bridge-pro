@@ -1,0 +1,171 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Build target'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - chrome
+          - firefox
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Extract version from tag
+        if: startsWith(github.ref, 'refs/tags/')
+        id: version
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          echo "=========================================="
+          echo "🚀 版本提取信息"
+          echo "=========================================="
+          echo "📌 Git Ref: $GITHUB_REF"
+          echo "📌 提取的版本号: $VERSION"
+          echo "=========================================="
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Update package.json version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          echo "=========================================="
+          echo "📦 更新 package.json"
+          echo "=========================================="
+          echo "🔄 设置版本为: ${{ steps.version.outputs.VERSION }}"
+          pnpm pkg set version=${{ steps.version.outputs.VERSION }}
+          echo "✅ package.json 更新完成"
+          echo "📄 当前 package.json 内容:"
+          cat package.json | grep '"version"'
+          echo "=========================================="
+
+      - name: Setup git config
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          echo "=========================================="
+          echo "⚙️ Git 配置"
+          echo "=========================================="
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          echo "✅ Git 用户已配置"
+          echo "=========================================="
+
+      - name: Commit version update
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          echo "=========================================="
+          echo "📝 Git 提交信息"
+          echo "=========================================="
+          echo "📋 变更的文件:"
+          git diff --name-only
+          echo "------------------------------------------"
+          echo "📌 Commit Message: chore: bump version to ${{ steps.version.outputs.VERSION }}"
+          git add package.json
+          git commit -m "chore: bump version to ${{ steps.version.outputs.VERSION }}"
+          git tag -a ${{ github.ref }} -m "Release ${{ steps.version.outputs.VERSION }}"
+          echo "✅ Git 提交和 Tag 创建完成"
+          echo "=========================================="
+
+      - name: Push changes and tags
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          echo "=========================================="
+          echo "🚀 推送变更到远程"
+          echo "=========================================="
+          echo "📤 推送 Tag: ${{ github.ref }}"
+          git push origin ${{ github.ref }}
+          echo "📤 推送 Master: master"
+          git push origin master
+          echo "✅ 推送完成"
+          echo "=========================================="
+
+      - name: Build Chrome extension
+        if: github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'all' || github.event.inputs.target == 'chrome') || github.event_name != 'workflow_dispatch'
+        run: |
+          echo "=========================================="
+          echo "🔨 构建 Chrome 扩展"
+          echo "=========================================="
+          pnpm run build
+          echo "✅ Chrome 构建完成"
+          echo "📂 输出目录: .output/chrome-mv3/"
+          ls -la .output/chrome-mv3/ 2>/dev/null || echo "构建产物检查"
+          echo "=========================================="
+
+      - name: Build Firefox extension
+        if: github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'all' || github.event.inputs.target == 'firefox') || github.event_name != 'workflow_dispatch'
+        run: |
+          echo "=========================================="
+          echo "🔨 构建 Firefox 扩展"
+          echo "=========================================="
+          pnpm run build:firefox
+          echo "✅ Firefox 构建完成"
+          echo "📂 输出目录: .output/firefox-mv2/"
+          ls -la .output/firefox-mv2/ 2>/dev/null || echo "构建产物检查"
+          echo "=========================================="
+
+      - name: Zip Chrome extension
+        if: github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'all' || github.event.inputs.target == 'chrome') || github.event_name != 'workflow_dispatch'
+        run: |
+          echo "=========================================="
+          echo "📦 打包 Chrome 扩展"
+          echo "=========================================="
+          pnpm run zip
+          echo "✅ Chrome ZIP 打包完成"
+          echo "📦 打包文件:"
+          ls -lh .output/*.zip 2>/dev/null || echo "检查打包文件"
+          echo "=========================================="
+
+      - name: Zip Firefox extension
+        if: github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'all' || github.event.inputs.target == 'firefox') || github.event_name != 'workflow_dispatch'
+        run: |
+          echo "=========================================="
+          echo "📦 打包 Firefox 扩展"
+          echo "=========================================="
+          pnpm run zip:firefox
+          echo "✅ Firefox ZIP 打包完成"
+          echo "📦 打包文件:"
+          ls -lh .output/*.zip 2>/dev/null || echo "检查打包文件"
+          echo "=========================================="
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          echo "=========================================="
+          echo "🎉 创建 GitHub Release"
+          echo "=========================================="
+          echo "📌 Release 版本: ${{ github.ref }}"
+          echo "📦 附件文件:"
+          ls -lh .output/*.zip 2>/dev/null || echo "无 ZIP 文件"
+          echo "=========================================="
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

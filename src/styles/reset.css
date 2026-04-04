@@ -1,0 +1,93 @@
+/* reset.css — 清除浏览器默认样式 */
+
+/* 1. 盒模型统一为 border-box */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. 移除默认边距，设置基础字体与背景 */
+html {
+  font-size: 100%; /* 方便按 rem 缩放，1rem = 16px（多数浏览器默认） */
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%; /* 禁止 iOS 横屏时自动放大文字 */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background-color: #fff;
+  color: #111;
+}
+
+/* 3. 重置标题、段落、列表等块级元素的样式 */
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, pre {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* 4. 列表去除项目符号和序号 */
+ul, ol {
+  list-style: none;
+}
+
+/* 5. 链接去除下划线，继承颜色 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 6. 按钮、输入框等表单元素继承字体，去除默认边框与背景 */
+button, input, textarea, select {
+  font: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+/* 7. 图片、视频等媒体元素自适应容器，去除底部空隙 */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 8. 表格去除双边框，单元格左对齐 */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+}
+
+/* 9. 隐藏属性与移出文档流的辅助类（可选） */
+[hidden] {
+  display: none !important;
+}
+
+/* 10. 为无脚本场景提供视觉提示（可选） */
+noscript {
+  display: block;
+  padding: 1rem;
+  background: #f8d7da;
+  color: #721c24;
+  text-align: center;
+}
