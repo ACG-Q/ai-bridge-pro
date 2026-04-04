@@ -2,7 +2,7 @@
   "name": "ai-bridge-pro",
   "description": "将本地项目代码快速注入到 AI 对话中",
   "private": true,
-  "version": "1.6.0",
+  "version": "1.7.0",
   "type": "module",
   "scripts": {
     "dev": "wxt",
