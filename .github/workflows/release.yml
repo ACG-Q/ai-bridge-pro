@@ -25,17 +25,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v5
         with:
           version: 9
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '20'
           cache: 'pnpm'
@@ -92,7 +92,7 @@ jobs:
           echo "📌 Commit Message: chore: bump version to ${{ steps.version.outputs.VERSION }}"
           git add package.json
           git commit -m "chore: bump version to ${{ steps.version.outputs.VERSION }}"
-          git tag -a ${{ github.ref }} -m "Release ${{ steps.version.outputs.VERSION }}"
+          git tag -a v${{ steps.version.outputs.VERSION }} -m "Release ${{ steps.version.outputs.VERSION }}"
           echo "✅ Git 提交和 Tag 创建完成"
           echo "=========================================="
 
@@ -102,8 +102,8 @@ jobs:
           echo "=========================================="
           echo "🚀 推送变更到远程"
           echo "=========================================="
-          echo "📤 推送 Tag: ${{ github.ref }}"
-          git push origin ${{ github.ref }}
+          echo "📤 推送 Tag: v${{ steps.version.outputs.VERSION }}"
+          git push origin v${{ steps.version.outputs.VERSION }}
           echo "📤 推送 Master: master"
           git push origin master
           echo "✅ 推送完成"
